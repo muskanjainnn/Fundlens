@@ -1,0 +1,162 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    scroll-behavior: smooth;
+    background-color: #f7f6f2;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #f7f6f2;
+    color: #142636;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Soft light scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f2f0ea;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d2cdc2;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #b8b1a3;
+}
+
+/* Clean teal range slider styling */
+input[type="range"].fundlens-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 9999px;
+  background: #e2dfd7;
+  outline: none;
+}
+
+input[type="range"].fundlens-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #0f766e;
+  border: 2.5px solid #ffffff;
+  box-shadow: 0 1px 4px rgba(20, 38, 54, 0.24);
+  cursor: pointer;
+  transition: transform 150ms ease, background-color 150ms ease;
+}
+
+input[type="range"].fundlens-range::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+  background: #0d665f;
+}
+
+input[type="range"].fundlens-range::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #0f766e;
+  border: 2.5px solid #ffffff;
+  box-shadow: 0 1px 4px rgba(20, 38, 54, 0.24);
+  cursor: pointer;
+  transition: transform 150ms ease, background-color 150ms ease;
+}
+
+/* Subtle micro-animations */
+@keyframes fl-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fl-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.95) translateY(4px);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.02) translateY(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-fl-enter {
+  animation: fl-fade-up 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-fl-pop {
+  animation: fl-pop 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fl-enter,
+  .animate-fl-pop {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Clean print layout for My Investment Report */
+@media print {
+  @page {
+    margin: 14mm;
+  }
+  body {
+    background: #ffffff !important;
+    color: #142636 !important;
+  }
+  .print\:hidden,
+  aside,
+  header,
+  .no-print {
+    display: none !important;
+  }
+  main {
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: none !important;
+  }
+  .print-card {
+    box-shadow: none !important;
+    border-color: #d7d3ca !important;
+    break-inside: avoid;
+  }
+}
